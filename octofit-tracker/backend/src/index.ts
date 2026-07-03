@@ -1,6 +1,5 @@
 import express from 'express';
 import mongoose from 'mongoose';
-import { getApiBaseUrl } from './utils/apiUrl';
 import usersRouter from './routes/users';
 import teamsRouter from './routes/teams';
 import activitiesRouter from './routes/activities';
@@ -10,6 +9,19 @@ import workoutsRouter from './routes/workouts';
 const app = express();
 const PORT = 8000;
 const MONGODB_URI = 'mongodb://localhost:27017/octofit_db';
+
+// Get API base URL based on environment
+function getApiBaseUrl(): string {
+  const codespaceName = process.env.CODESPACE_NAME;
+  const port = process.env.PORT || '8000';
+
+  if (codespaceName) {
+    return `https://${codespaceName}-8000.app.github.dev`;
+  }
+
+  const host = process.env.HOST || 'localhost';
+  return `http://${host}:${port}`;
+}
 
 // Middleware
 app.use(express.json());
