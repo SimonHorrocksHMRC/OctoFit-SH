@@ -1,0 +1,98 @@
+#!/bin/bash
+
+# Quick API Configuration Verification
+# This script demonstrates the API URL configuration for both Codespaces and localhost
+
+echo "🔧 OctoFit Tracker - API Configuration Verification"
+echo "=================================================="
+echo ""
+
+# Show configuration
+echo "📋 Current Configuration:"
+echo ""
+echo "Backend Port: 8000"
+echo "Database: MongoDB on port 27017"
+echo "Database Name: octofit_db"
+echo ""
+
+# Detect environment
+if [ -n "$CODESPACE_NAME" ]; then
+    echo "🌐 Environment: GitHub Codespaces"
+    echo "   Codespace Name: $CODESPACE_NAME"
+    API_URL="https://$CODESPACE_NAME-8000.app.github.dev"
+else
+    echo "🌐 Environment: Local Development"
+    API_URL="http://localhost:8000"
+fi
+
+echo ""
+echo "✅ API Base URL: $API_URL"
+echo ""
+
+# Show endpoints
+echo "📍 Available Endpoints:"
+echo "========================"
+echo ""
+echo "Configuration Endpoints:"
+echo "  GET  /              - API info & configuration"
+echo "  GET  /health        - Server health check"
+echo ""
+echo "User Endpoints:"
+echo "  GET  /api/users           - Get all users"
+echo "  POST /api/users           - Create new user"
+echo "  GET  /api/users/:id       - Get user by ID"
+echo "  PUT  /api/users/:id       - Update user"
+echo "  DELETE /api/users/:id     - Delete user"
+echo ""
+echo "Activity Endpoints:"
+echo "  GET  /api/activities              - Get all activities"
+echo "  POST /api/activities              - Log new activity"
+echo "  GET  /api/activities/:id          - Get activity by ID"
+echo "  GET  /api/activities/user/:userId - Get user activities"
+echo "  PUT  /api/activities/:id          - Update activity"
+echo "  DELETE /api/activities/:id        - Delete activity"
+echo ""
+echo "Other Endpoints:"
+echo "  GET  /api/teams             - Get all teams"
+echo "  GET  /api/leaderboard       - Get global leaderboard"
+echo "  GET  /api/workouts          - Get all workouts"
+echo ""
+
+echo "🧪 Test Commands:"
+echo "=================="
+echo ""
+echo "Root endpoint (shows API URL):"
+echo "  curl $API_URL/"
+echo ""
+echo "Health check:"
+echo "  curl $API_URL/health"
+echo ""
+echo "Get all users:"
+echo "  curl $API_URL/api/users"
+echo ""
+echo "Get all activities:"
+echo "  curl $API_URL/api/activities"
+echo ""
+
+echo "🚀 Quick Start:"
+echo "==============="
+echo ""
+echo "1. Start MongoDB (if not running):"
+echo "   mongod"
+echo ""
+echo "2. Seed test data:"
+echo "   npm run seed"
+echo ""
+echo "3. Start backend:"
+echo "   npm run dev"
+echo ""
+echo "4. Run the test commands above"
+echo ""
+
+echo "📝 Notes:"
+echo "========="
+echo "✓ Backend automatically detects Codespaces via CODESPACE_NAME"
+echo "✓ Falls back to localhost when CODESPACE_NAME is not set"
+echo "✓ CORS is enabled for all origins (can be restricted in production)"
+echo "✓ All endpoints return JSON responses"
+echo ""

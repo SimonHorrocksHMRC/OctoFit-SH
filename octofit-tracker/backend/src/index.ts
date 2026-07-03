@@ -34,9 +34,15 @@ mongoose
 
 // Health and Info Routes
 app.get('/', (req, res) => {
+  const codespaceName = process.env.CODESPACE_NAME;
   res.json({
     message: 'Welcome to OctoFit Tracker Backend',
     apiUrl: getApiBaseUrl(),
+    environment: {
+      codespace: codespaceName || 'localhost',
+      port: PORT,
+      nodeEnv: process.env.NODE_ENV || 'development',
+    },
     version: '1.0.0',
   });
 });
@@ -45,6 +51,7 @@ app.get('/health', (req, res) => {
   res.json({
     status: 'ok',
     timestamp: new Date().toISOString(),
+    apiUrl: getApiBaseUrl(),
   });
 });
 
